@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1797957508@sha256:ef035740c07083958046691de352cf88de710866187d28116e9616afb55e8215 as aws-cli-builder
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1798010985@sha256:66d1fdeeb28ccb47a769750494fddba2b23ddbca7dc3958f67ede3ff1d501b3d as aws-cli-builder
 
 RUN microdnf -y update && \
     microdnf -y install unzip gnupg2
@@ -17,7 +17,7 @@ RUN gpg --import aws-cli.public-pgp.key && \
 RUN unzip awscliv2.zip && \
     ./aws/install --install-dir /opt/awscli --bin-dir /opt/awscli/bin
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1797957508@sha256:ef035740c07083958046691de352cf88de710866187d28116e9616afb55e8215
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1798010985@sha256:66d1fdeeb28ccb47a769750494fddba2b23ddbca7dc3958f67ede3ff1d501b3d
 
 COPY LICENSE /licenses/LICENSE
 
